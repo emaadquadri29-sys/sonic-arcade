@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonic Arcade – Download for Windows</title>
+<meta name="description" content="Sonic Arcade is a free retro launcher for the classic Sonic games on Windows 10 and 11. Download the installer, add your own game files and play.">
+<meta property="og:title" content="Sonic Arcade – the classic Sonic collection for your PC">
+<meta property="og:description" content="A free retro game launcher for Windows. One installer, updates itself.">
+<meta property="og:image" content="img/home.jpg">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Press+Start+2P&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #060e38; --navy: #0b1a63; --navy2: #132a8f; --blue: #1a47d6; --bright: #3a7dff;
+    --cyan: #4fd6ff; --yellow: #ffd51c; --gold: #ffad00; --green: #3fe073; --white: #fff;
+    --muted: rgba(255,255,255,.72);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--white); background: var(--ink);
+    font: 17px/1.6 Inter, "Segoe UI", system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  a { color: var(--cyan); }
+  img { max-width: 100%; display: block; }
+  .wrap { width: min(1160px, 100% - 32px); margin: 0 auto; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative; overflow: hidden; padding: 28px 0 70px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 55%, var(--navy2) 100%);
+  }
+  .rays {
+    position: absolute; right: -30%; top: -60%; width: 140vmax; height: 140vmax; opacity: .22;
+    background: repeating-conic-gradient(from 0deg, #fff 0deg 9deg, transparent 9deg 26deg);
+    -webkit-mask: radial-gradient(circle, #000 0%, transparent 62%); mask: radial-gradient(circle, #000 0%, transparent 62%);
+    animation: spin 90s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .rays, .bob, .pulse { animation: none !important; } }
+  .stars { position: absolute; inset: 0; background-image:
+      radial-gradient(2px 2px at 12% 20%, #fff8, transparent), radial-gradient(2px 2px at 30% 70%, #fff6, transparent),
+      radial-gradient(2px 2px at 55% 15%, #fff7, transparent), radial-gradient(2px 2px at 80% 40%, #fff5, transparent),
+      radial-gradient(2px 2px at 90% 85%, #fff6, transparent), radial-gradient(2px 2px at 45% 90%, #fff5, transparent); }
+  nav { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  nav .brand { display: flex; align-items: center; gap: 10px; font: 18px "Russo One", sans-serif; color: #fff; text-decoration: none; }
+  nav .brand img { width: 36px; height: 36px; }
+  nav .links { display: flex; gap: 22px; }
+  nav .links a { color: #fff; text-decoration: none; font-weight: 600; opacity: .85; }
+  nav .links a:hover { opacity: 1; color: var(--yellow); }
+  .hero-grid { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 24px; margin-top: 30px; }
+  .logo { width: min(560px, 100%); filter: drop-shadow(0 10px 0 rgba(6,14,56,.35)); }
+  .tag { font: 13px/1.8 "Press Start 2P", monospace; color: var(--yellow); text-shadow: 3px 3px 0 var(--ink); margin: 18px 0 8px; letter-spacing: .5px; }
+  .lead { font-size: 20px; color: var(--muted); max-width: 560px; margin: 0 0 30px; }
+  .sonic-wrap { position: relative; display: flex; justify-content: center; }
+  .sonic-wrap::after { content: ""; position: absolute; bottom: 4%; width: 70%; height: 56px; border-radius: 50%;
+    border: 3px solid var(--cyan); box-shadow: 0 0 40px var(--cyan), inset 0 0 0 10px rgba(255,213,28,.35); opacity: .8; }
+  .sonic { position: relative; z-index: 1; width: min(440px, 90%); height: auto; filter: drop-shadow(0 18px 30px rgba(6,14,56,.5)); }
+  .bob { animation: bob 3.4s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-10px); } }
+
+  /* ---------- download button ---------- */
+  .dl { display: inline-flex; align-items: center; gap: 18px; text-decoration: none; color: var(--ink);
+    padding: 20px 46px 20px 36px; font: 30px "Russo One", sans-serif; letter-spacing: .5px;
+    background: linear-gradient(#fff59a, var(--yellow) 50%, #ff9a00);
+    clip-path: polygon(22px 0, 100% 0, calc(100% - 22px) 100%, 0 100%);
+    box-shadow: 0 8px 0 var(--ink); transition: transform .15s; }
+  .dl:hover { transform: translateY(-3px) scale(1.02); }
+  .dl:active { transform: translateY(2px); }
+  .dl svg { width: 30px; height: 30px; flex: none; }
+  .pulse { animation: pulse 2.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { filter: brightness(1.08); } }
+  .dl-meta { margin-top: 14px; color: var(--muted); font-size: 15px; }
+  .dl-meta b { color: #fff; }
+
+  /* ---------- sections ---------- */
+  section { padding: 80px 0; }
+  h2 { font: clamp(28px, 4vw, 40px) "Russo One", sans-serif; margin: 0 0 10px; }
+  h2 small { display: block; font: 12px "Press Start 2P", monospace; color: var(--yellow); margin-bottom: 14px; letter-spacing: 1px; }
+  .sub { color: var(--muted); max-width: 660px; margin: 0 0 36px; }
+  .alt { background: linear-gradient(180deg, var(--navy) 0%, var(--ink) 100%); }
+  .video { border-radius: 18px; overflow: hidden; border: 3px solid rgba(255,255,255,.15); box-shadow: 0 20px 60px rgba(0,0,0,.45); background: #000; aspect-ratio: 16/9; }
+  .video video { width: 100%; height: 100%; display: block; }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 24px; }
+  .card .ic { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px;
+    background: linear-gradient(135deg, var(--bright), var(--blue)); box-shadow: 0 4px 0 var(--ink); }
+  .card .ic svg { width: 24px; height: 24px; stroke: #fff; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { margin: 0 0 6px; font-size: 19px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .shot { margin: 0; }
+  .shot img { border-radius: 14px; border: 3px solid rgba(255,255,255,.14); box-shadow: 0 16px 40px rgba(0,0,0,.4); }
+  .shot figcaption { color: var(--muted); font-size: 15px; margin-top: 10px; }
+
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 0; list-style: none; margin: 0; }
+  .steps li { counter-increment: s; position: relative; padding: 24px 22px 22px 22px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 12px;
+    font: 20px "Russo One", sans-serif; color: var(--ink); background: var(--yellow); border-radius: 50%; box-shadow: 0 4px 0 var(--gold); }
+  .steps h3 { margin: 0 0 6px; font-size: 18px; }
+  .steps p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .note { margin-top: 22px; padding: 16px 20px; border-left: 4px solid var(--yellow); background: rgba(255,213,28,.08); border-radius: 8px; color: var(--muted); }
+  .note b { color: #fff; }
+
+  details { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 16px 20px; margin-bottom: 12px; }
+  summary { cursor: pointer; font-weight: 700; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+
+  .final { text-align: center; background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%); }
+  footer { padding: 30px 0 40px; color: rgba(255,255,255,.55); font-size: 14px; text-align: center; }
+  footer p { margin: 6px 0; }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; text-align: center; }
+    .logo, .lead { margin-left: auto; margin-right: auto; }
+    .sonic-wrap { order: -1; } .sonic { width: min(260px, 70%); }
+    nav .links { display: none; }
+    .features, .steps, .shots { grid-template-columns: 1fr; }
+    .dl { font-size: 24px; padding: 16px 34px 16px 28px; }
+    section { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="rays" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#"><img src="img/icon.png" alt="">Sonic Arcade</a>
+      <div class="links">
+        <a href="#trailer">Trailer</a><a href="#features">Features</a><a href="#install">How to install</a><a href="#faq">FAQ</a>
+      </div>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <img class="logo" src="img/logo.png" alt="Sonic Arcade">
+        <p class="tag">THE CLASSIC SONIC COLLECTION</p>
+        <p class="lead">A free retro launcher for Windows. Pick a game, press Enter, and play – right inside the app.</p>
+        <a class="dl pulse" id="dl" href="https://github.com/emaadquadri29-sys/project-arcade-updates/releases/latest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>
+          DOWNLOAD FOR WINDOWS
+        </a>
+        <p class="dl-meta" id="dl-meta">Windows 10 &amp; 11 · free · <b>updates itself</b></p>
+      </div>
+      <div class="sonic-wrap"><img class="sonic bob" src="img/sonic.png" alt="Sonic"></div>
+    </div>
+  </div>
+</header>
+
+<section id="trailer" class="alt">
+  <div class="wrap">
+    <h2><small>WATCH</small>The trailer</h2>
+    <p class="sub">45 seconds of Sonic Arcade in action.</p>
+    <div class="video">
+      <video controls preload="metadata" playsinline poster="img/home.jpg"
+             src="https://github.com/emaadquadri29-sys/sonic-arcade/releases/download/media/Sonic.Arcade.Trailer.mp4"></video>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2><small>FEATURES</small>Everything in one arcade</h2>
+    <p class="sub">Made for the keyboard, controllers and arcade cabinets – no fiddly emulator settings.</p>
+    <div class="features">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 11v4M5 13h4M15 12h.01M18 14h.01"/></svg></div>
+        <h3>Three classics, one menu</h3><p>Sonic 1, Sonic 2 and Sonic 3 &amp; Knuckles, each with its own card and artwork.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
+        <h3>Built-in player</h3><p>Games run right inside the app at a smooth 60 fps, with sound, save states and a pause menu.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></div>
+        <h3>Add your own games</h3><p>Press the + card, pick any .bin file and it gets its own card on the home screen.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+        <h3>Parental controls</h3><p>Password-protected daily play-time limits, with extra time when you say so.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg></div>
+        <h3>Updates itself</h3><p>New versions download in the background and install the next time you restart.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+        <h3>Fullscreen arcade mode</h3><p>Big, bold menus that scale to any screen. Keyboard, mouse or joystick.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2><small>SCREENSHOTS</small>Take a look</h2>
+    <p class="sub">The home screen, and the installer your friends will see.</p>
+    <div class="shots">
+      <figure class="shot"><img src="img/home.jpg" alt="Sonic Arcade home screen with Sonic 2 selected" loading="lazy"><figcaption>The home screen – choose a game and press Enter.</figcaption></figure>
+      <figure class="shot"><img src="img/installer.png" alt="The Sonic Arcade installer with a big Install button" loading="lazy"><figcaption>The installer – one click and you're in.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2><small>HOW TO INSTALL</small>Up and running in a minute</h2>
+    <p class="sub">No admin rights needed. Sonic Arcade installs just for you.</p>
+    <ol class="steps">
+      <li><h3>Download</h3><p>Click <b>Download for Windows</b> and open <b>Sonic Arcade Setup.exe</b>.</p></li>
+      <li><h3>Install</h3><p>Press the big <b>INSTALL</b> button. It takes a few seconds and adds a desktop shortcut.</p></li>
+      <li><h3>Add your games</h3><p>In <b>Settings</b>, pick each game's .bin file – then press <b>PLAY</b>.</p></li>
+    </ol>
+    <p class="note"><b>"Windows protected your PC"?</b> That shows up because Sonic Arcade is a homemade app that isn't code-signed. Click <b>More info → Run anyway</b>.</p>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap">
+    <h2><small>FAQ</small>Questions</h2>
+    <details><summary>Are the games included?</summary><p>No. Sonic Arcade doesn't come with any games. You need your own Sega Genesis / Mega Drive game files (.bin).</p></details>
+    <details><summary>How do updates work?</summary><p>Each time Sonic Arcade starts it checks for a new version. If there is one it downloads in the background and asks whether to restart now – or installs by itself the next time you close it. Your settings and saves are kept.</p></details>
+    <details><summary>Does it work with a controller?</summary><p>Yes – it has built-in joystick support, and works great with JoyToKey too. You can change the controls in Settings.</p></details>
+    <details><summary>How do I uninstall it?</summary><p>Windows <b>Settings → Apps → Sonic Arcade → Uninstall</b>. Your game files are never touched.</p></details>
+    <details><summary>Does it cost anything?</summary><p>No, it's free – and always will be.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Ready to go fast?</h2>
+    <p class="sub" style="margin:0 auto 30px">Download Sonic Arcade and play the classics on your PC.</p>
+    <a class="dl" id="dl2" href="https://github.com/emaadquadri29-sys/project-arcade-updates/releases/latest">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>
+      DOWNLOAD FOR WINDOWS
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Made by Emaad Quadri.</p>
+    <p>Unofficial fan project. Sonic the Hedgehog is a trademark of SEGA; this project is not made by or connected to SEGA. No game files are included or distributed.</p>
+    <p>Games run on the Genesis Plus GX emulator core, used under its free, non-commercial licence.</p>
+  </div>
+</footer>
+
+<script>
+  // Point the download buttons straight at the newest installer and show its version + size.
+  (async () => {
+    try {
+      const r = await fetch("https://api.github.com/repos/emaadquadri29-sys/project-arcade-updates/releases/latest");
+      if (!r.ok) return;
+      const rel = await r.json();
+      const setup = (rel.assets || []).find(a => /setup\.exe$/i.test(a.name));
+      if (!setup) return;
+      for (const id of ["dl", "dl2"]) document.getElementById(id).href = setup.browser_download_url;
+      const mb = Math.round(setup.size / 1048576);
+      document.getElementById("dl-meta").innerHTML =
+        `Version <b>${rel.tag_name.replace(/^v/, "")}</b> · ${mb} MB · Windows 10 &amp; 11 · free · <b>updates itself</b>`;
+    } catch (e) { /* offline or rate-limited: the buttons still open the releases page */ }
+  })();
+</script>
+</body>
+</html>
