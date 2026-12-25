@@ -57,10 +57,20 @@
   .tag { font: 13px/1.8 "Press Start 2P", monospace; color: var(--yellow); text-shadow: 3px 3px 0 var(--ink); margin: 18px 0 8px; letter-spacing: .5px; }
   .lead { font-size: 20px; color: var(--muted); max-width: 560px; margin: 0 0 30px; }
   .sonic-wrap { position: relative; display: flex; justify-content: center; }
-  .sonic-wrap::after { content: ""; position: absolute; bottom: 4%; width: 70%; height: 56px; border-radius: 50%;
+  .stage::after { content: ""; position: absolute; bottom: 8px; width: 76%; height: 56px; border-radius: 50%;
     border: 3px solid var(--cyan); box-shadow: 0 0 40px var(--cyan), inset 0 0 0 10px rgba(255,213,28,.35); opacity: .8; }
-  .sonic { position: relative; z-index: 1; width: min(440px, 90%); height: auto; filter: drop-shadow(0 18px 30px rgba(6,14,56,.5)); }
+  .sonic { position: relative; z-index: 1; width: auto; height: auto; max-width: 90%; max-height: 96%; filter: drop-shadow(0 18px 30px rgba(6,14,56,.5)); }
   .bob { animation: bob 3.4s ease-in-out infinite; }
+  /* the 3D Sonic: Sketchfab's own viewer, with the picture as a stand-in until it's ready */
+  .model { position: relative; z-index: 1; width: min(500px, 100%); text-align: center; }
+  .stage { position: relative; height: 480px; display: flex; align-items: center; justify-content: center; }
+  .stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 22px; opacity: 0; transition: opacity .6s; }
+  .stage.on iframe { opacity: 1; }
+  .stage.on .sonic { visibility: hidden; transition: visibility 0s .5s; }
+  .view3d { position: absolute; z-index: 2; bottom: 14px; padding: 12px 22px; border: 0; border-radius: 99px; cursor: pointer;
+    font: 17px "Russo One", sans-serif; color: var(--ink); background: var(--yellow); box-shadow: 0 5px 0 var(--ink); }
+  .view3d[hidden] { display: none; }
+  .model p { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
   @keyframes bob { 50% { transform: translateY(-10px); } }
 
   /* ---------- download button ---------- */
@@ -119,7 +129,8 @@
   @media (max-width: 860px) {
     .hero-grid { grid-template-columns: 1fr; text-align: center; }
     .logo, .lead { margin-left: auto; margin-right: auto; }
-    .sonic-wrap { order: -1; } .sonic { width: min(260px, 70%); }
+    .sonic-wrap { order: -1; }
+    .model { width: min(360px, 86%); } .stage { height: 340px; }
     nav .links { display: none; }
     .features, .steps, .shots { grid-template-columns: 1fr; }
     .dl { font-size: 24px; padding: 16px 34px 16px 28px; }
@@ -150,7 +161,15 @@
         </a>
         <p class="dl-meta" id="dl-meta">Windows 10 &amp; 11 · free · <b>updates itself</b></p>
       </div>
-      <div class="sonic-wrap"><img class="sonic bob" src="img/sonic.png" alt="Sonic"></div>
+      <div class="sonic-wrap">
+        <div class="model">
+          <div class="stage" id="stage">
+            <img class="sonic bob" src="img/sonic.png" alt="Sonic">
+            <button class="view3d" id="view3d" type="button">VIEW IN 3D</button>
+          </div>
+          <p><span id="hint3d" hidden>Drag to turn Sonic around.<br></span>3D model: <a href="https://sketchfab.com/3d-models/ova-sonic-remake-430f04c724d74c0aa4241ef1bb3b2e5f" target="_blank" rel="noopener">Ova Sonic remake</a> by <a href="https://sketchfab.com/Gabs.c4d" target="_blank" rel="noopener">Gabs.c4d</a> on Sketchfab</p>
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -242,6 +261,39 @@
 </footer>
 
 <script>
+  // The 3D Sonic. Computers load it straight away; phones wait for a tap, so scrolling past never gets stuck on it.
+  // Sonic's picture stays up until the model is ready, and simply stays if Sketchfab can't be reached.
+  (() => {
+    const stage = document.getElementById("stage"), button = document.getElementById("view3d");
+    const start = () => {
+      button.hidden = true;
+      const frame = document.createElement("iframe"), script = document.createElement("script");
+      const failed = () => { if (!stage.classList.contains("on")) { frame.remove(); script.remove(); button.hidden = false; } };
+      frame.title = "Ova Sonic remake by Gabs.c4d - 3D model";
+      frame.allow = "autoplay; fullscreen; xr-spatial-tracking";
+      frame.allowFullscreen = true;
+      script.src = "https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js";
+      script.onerror = failed;
+      script.onload = () => {
+        stage.append(frame);
+        new Sketchfab(frame).init("430f04c724d74c0aa4241ef1bb3b2e5f", {
+          autostart: 1, autospin: 0.2, camera: 0, transparent: 1, scrollwheel: 0, dnt: 1, error: failed,
+          success: api => {
+            api.start();
+            api.addEventListener("viewerready", () => api.setCameraLookAt([9, -25, 4.6], [0, 0, 3.4], 0, () => setTimeout(() => {   // its first frames are empty
+              if (!frame.isConnected) return;
+              stage.classList.add("on");
+              document.getElementById("hint3d").hidden = false;
+            }, 2500)));
+          },
+        });
+      };
+      document.head.append(script);
+      setTimeout(failed, 40000);
+    };
+    button.onclick = start;
+    if (matchMedia("(hover: hover) and (min-width: 861px)").matches) start();
+  })();
   // Point the download buttons straight at the newest installer and show its version + size.
   (async () => {
     try {
