@@ -118,6 +118,13 @@
   .note { margin-top: 22px; padding: 16px 20px; border-left: 4px solid var(--yellow); background: rgba(255,213,28,.08); border-radius: 8px; color: var(--muted); }
   .note b { color: #fff; }
 
+  /* ---------- Sonic GT ---------- */
+  .gt { background: linear-gradient(135deg, var(--navy2) 0%, var(--blue) 50%, var(--navy) 100%); }
+  .gt-top { text-align: center; margin-bottom: 40px; }
+  .gt-logo { width: min(680px, 100%); height: auto; margin: 6px auto 22px; filter: drop-shadow(0 14px 26px rgba(6,14,56,.5)); }
+  .gt-top .sub { margin: 0 auto 28px; color: rgba(255,255,255,.85); }
+  .gt .note, .gt .steps p { color: rgba(255,255,255,.85); }
+
   details { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 16px 20px; margin-bottom: 12px; }
   summary { cursor: pointer; font-weight: 700; }
   details p { color: var(--muted); margin: 10px 0 0; }
@@ -147,7 +154,7 @@
     <nav>
       <a class="brand" href="#"><img src="img/icon.png" alt="">Sonic Arcade</a>
       <div class="links">
-        <a href="#trailer">Trailer</a><a href="#features">Features</a><a href="#install">How to install</a><a href="#faq">FAQ</a>
+        <a href="#trailer">Trailer</a><a href="#sonic-gt">Sonic GT</a><a href="#features">Features</a><a href="#install">How to install</a><a href="#faq">FAQ</a>
       </div>
     </nav>
     <div class="hero-grid">
@@ -182,6 +189,26 @@
       <video controls preload="metadata" playsinline poster="img/home.jpg"
              src="https://github.com/emaadquadri29-sys/sonic-arcade/releases/download/media/Sonic.Arcade.Trailer.mp4"></video>
     </div>
+  </div>
+</section>
+
+<section id="sonic-gt" class="gt">
+  <div class="wrap">
+    <div class="gt-top">
+      <h2><small>NEW FAN GAME</small>Play Sonic GT</h2>
+      <img class="gt-logo" src="img/sonic-gt.webp" width="1200" height="333" alt="Sonic GT" loading="lazy">
+      <p class="sub">A free 3D Sonic fan game by <a href="https://gabrielgonzale.itch.io/sonic-gt" target="_blank" rel="noopener">Not So Greedy</a>, shared here with the maker's OK. Add it to Sonic Arcade and it plays right inside the app.</p>
+      <a class="dl" href="https://github.com/emaadquadri29-sys/sonic-arcade/releases/download/sonic-gt/Sonic-GT-10.0.4.zip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>
+        DOWNLOAD SONIC GT
+      </a>
+      <p class="dl-meta">Version <b>10.0.4</b> · 1.2 GB zip · Windows · free</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Download</h3><p>Get the zip, and make sure you have <b>Sonic Arcade 1.6.6</b> or newer.</p></li>
+      <li><h3>Unzip it</h3><p>Right-click the zip and choose <b>Extract All</b>. Keep all the files together.</p></li>
+      <li><h3>Add it</h3><p>In Sonic Arcade, go to the <b>+</b> stand, press <b>ADD GAME</b> and pick <b>Sonic GT.exe</b>.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -233,7 +260,7 @@
 <section id="faq" class="alt">
   <div class="wrap">
     <h2><small>FAQ</small>Questions</h2>
-    <details><summary>Are the games included?</summary><p>No. Sonic Arcade doesn't come with any games. You need your own Sega Genesis / Mega Drive game files (.bin).</p></details>
+    <details><summary>Are the games included?</summary><p>No. Sonic Arcade doesn't come with any games. You need your own Sega Genesis / Mega Drive game files (.bin). The fan game <a href="#sonic-gt">Sonic GT</a> is a separate free download.</p></details>
     <details><summary>How do updates work?</summary><p>Each time Sonic Arcade starts it checks for a new version. If there is one it downloads in the background and asks whether to restart now – or installs by itself the next time you close it. Your settings and saves are kept.</p></details>
     <details><summary>Does it work with a controller?</summary><p>Yes – it has built-in joystick support, and works great with JoyToKey too. You can change the controls in Settings.</p></details>
     <details><summary>How do I uninstall it?</summary><p>Windows <b>Settings → Apps → Sonic Arcade → Uninstall</b>. Your game files are never touched.</p></details>
@@ -255,7 +282,8 @@
 <footer>
   <div class="wrap">
     <p>Made by Emaad Quadri.</p>
-    <p>Unofficial fan project. Sonic the Hedgehog is a trademark of SEGA; this project is not made by or connected to SEGA. No game files are included or distributed.</p>
+    <p>Unofficial fan project. Sonic the Hedgehog is a trademark of SEGA; this project is not made by or connected to SEGA. Sonic Arcade comes with no game files.</p>
+    <p>Sonic GT is a separate, unofficial fan game by Not So Greedy.</p>
     <p>Games run on the Genesis Plus GX emulator core, used under its free, non-commercial licence.</p>
   </div>
 </footer>
